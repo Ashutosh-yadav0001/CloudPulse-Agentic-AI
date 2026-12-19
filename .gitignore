@@ -1,0 +1,51 @@
+# Virtual Environment
+backend/venv/
+venv/
+.venv/
+ENV/
+
+# Python Cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+
+# Node Modules & Vite Build
+frontend/node_modules/
+frontend/dist/
+frontend/.tmp/
+.npm
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Environment Secrets
+.env
+.env.*
+backend/.env
+backend/.env.*
+frontend/.env
+frontend/.env.*
+!.env.example
+!backend/.env.example
+
+# Database & Runtime Data
+backend/data/*.db
+backend/data/*.db-journal
+*.rdb
+dump.rdb
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Office Temporary Lock Files
+~$*
+
+# Temporary slide build & inspect folders
+.codex-finalizer/
+.pptx-build/
+output/

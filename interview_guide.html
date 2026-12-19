@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CloudPulse — Interview Presentation & Defense Master Page</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-primary: #0a0f1d;
+    --bg-secondary: #111827;
+    --bg-card: #1e293b;
+    --bg-card-hover: #273549;
+    --border: #334155;
+    --border-accent: #38bdf8;
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+    --accent-blue: #38bdf8;
+    --accent-indigo: #818cf8;
+    --accent-purple: #c084fc;
+    --accent-green: #34d399;
+    --accent-amber: #fbbf24;
+    --accent-rose: #fb7185;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.55;
+    padding-bottom: 80px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Sticky Top Bar */
+  .top-nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(10, 15, 29, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 800;
+    font-size: 16px;
+    letter-spacing: -0.5px;
+  }
+  .brand-badge {
+    background: linear-gradient(135deg, #0284c7, #6366f1);
+    color: #fff;
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .nav-links {
+    display: flex;
+    gap: 8px;
+  }
+  .nav-btn {
+    background: transparent;
+    color: var(--text-secondary);
+    border: 1px solid transparent;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+  }
+  .nav-btn:hover, .nav-btn.active {
+    background: var(--bg-card);
+    color: var(--accent-blue);
+    border-color: var(--border);
+  }
+
+  /* Main Container */
+  .container {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 32px 20px 0 20px;
+  }
+
+  /* Hero Section */
+  .hero {
+    background: linear-gradient(135deg, rgba(30, 41, 59, 0.7) 0%, rgba(17, 24, 39, 0.9) 100%);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 36px 32px;
+    margin-bottom: 28px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.5);
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px;
+    right: -80px;
+    width: 260px;
+    height: 260px;
+    background: radial-gradient(circle, rgba(56, 189, 248, 0.15) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(56, 189, 248, 0.1);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    color: var(--accent-blue);
+    padding: 4px 10px;
+    border-radius: 9999px;
+    font-size: 11.5px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .hero-title {
+    font-size: 30px;
+    font-weight: 800;
+    line-height: 1.25;
+    letter-spacing: -0.8px;
+    margin-bottom: 12px;
+    background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .hero-desc {
+    font-size: 14.5px;
+    color: var(--text-secondary);
+    max-width: 860px;
+    line-height: 1.6;
+    margin-bottom: 22px;
+  }
+
+  /* Metric KPI Grid */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 12px;
+    margin-bottom: 32px;
+  }
+  .kpi-card {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 18px;
+    position: relative;
+    transition: transform 0.2s, border-color 0.2s;
+  }
+  .kpi-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent-blue);
+  }
+  .kpi-val {
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.5px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .kpi-label {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-top: 4px;
+  }
+
+  /* Section Styling */
+  .section {
+    margin-bottom: 38px;
+  }
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+  }
+  .section-title {
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -0.4px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-title span.num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    background: rgba(56, 189, 248, 0.15);
+    color: var(--accent-blue);
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 800;
+  }
+
+  /* The 60-Second Hook Box */
+  .pitch-box {
+    background: linear-gradient(135deg, rgba(30, 41, 59, 0.9) 0%, rgba(15, 23, 42, 0.95) 100%);
+    border: 1px solid #3b82f6;
+    border-radius: 14px;
+    padding: 24px 28px;
+    margin-bottom: 24px;
+    position: relative;
+    box-shadow: 0 10px 25px -5px rgba(59, 130, 246, 0.15);
+  }
+  .pitch-box-title {
+    font-size: 13px;
+    font-weight: 800;
+    color: #60a5fa;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .pitch-text {
+    font-size: 15px;
+    color: #e2e8f0;
+    line-height: 1.7;
+    font-weight: 450;
+  }
+  .pitch-text mark {
+    background: rgba(56, 189, 248, 0.15);
+    color: #38bdf8;
+    padding: 1px 4px;
+    border-radius: 4px;
+    font-weight: 600;
+  }
+
+  /* Copy Button */
+  .copy-btn {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .copy-btn:hover {
+    background: var(--accent-blue);
+    color: #0f172a;
+    border-color: var(--accent-blue);
+  }
+
+  /* Visual Architecture Diagram Container */
+  .diagram-wrapper {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 20px;
+    overflow-x: auto;
+  }
+
+  /* Flashcard / Accordion QA */
+  .qa-card {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 12px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .qa-card:hover {
+    border-color: #475569;
+  }
+  .qa-header {
+    padding: 16px 20px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    user-select: none;
+    font-weight: 700;
+    font-size: 14.5px;
+    color: var(--text-primary);
+  }
+  .qa-header span.tag {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    margin-right: 8px;
+  }
+  .tag-arch { background: rgba(56, 189, 248, 0.15); color: #38bdf8; }
+  .tag-rag { background: rgba(192, 132, 252, 0.15); color: #c084fc; }
+  .tag-sec { background: rgba(52, 211, 153, 0.15); color: #34d399; }
+  .tag-mcp { background: rgba(251, 191, 36, 0.15); color: #fbbf24; }
+
+  .qa-body {
+    padding: 0 20px 18px 20px;
+    color: var(--text-secondary);
+    font-size: 13.5px;
+    line-height: 1.65;
+    border-top: 1px solid rgba(255, 255, 255, 0.04);
+    margin-top: 6px;
+    padding-top: 14px;
+  }
+  .qa-body strong {
+    color: var(--text-primary);
+  }
+
+  /* Two Column Cards Grid */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+  @media (max-width: 800px) {
+    .grid-2 { grid-template-columns: 1fr; }
+  }
+
+  .card {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+  }
+  .card-title {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card-body {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+  .card-body ul {
+    margin-left: 18px;
+    margin-top: 6px;
+  }
+  .card-body li {
+    margin-bottom: 4px;
+  }
+
+  /* Code pill */
+  code {
+    font-family: 'JetBrains Mono', monospace;
+    background: rgba(255, 255, 255, 0.07);
+    color: #38bdf8;
+    padding: 2px 5px;
+    border-radius: 4px;
+    font-size: 12px;
+  }
+
+  /* Highlights Banner */
+  .banner-mcp {
+    background: linear-gradient(135deg, rgba(124, 58, 237, 0.15) 0%, rgba(79, 70, 229, 0.2) 100%);
+    border: 1px solid rgba(167, 139, 250, 0.4);
+    border-radius: 12px;
+    padding: 18px 22px;
+    margin-bottom: 24px;
+  }
+  .banner-mcp h4 {
+    font-size: 14px;
+    color: #c084fc;
+    margin-bottom: 6px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .banner-mcp p {
+    font-size: 13px;
+    color: #e2e8f0;
+    line-height: 1.55;
+  }
+</style>
+</head>
+<body>
+
+<!-- Top Bar -->
+<div class="top-nav">
+  <div class="brand">
+    <span>CloudPulse</span>
+    <span class="brand-badge">Interview Presentation Deck</span>
+  </div>
+  <div class="nav-links">
+    <a href="#pitch" class="nav-btn active">⚡ 60s Hook</a>
+    <a href="#architecture" class="nav-btn">🏗️ Architecture</a>
+    <a href="#rag" class="nav-btn">🧠 Agentic RAG</a>
+    <a href="#mcp" class="nav-btn">🔌 Phase 2 (MCP)</a>
+    <a href="#qa" class="nav-btn">💬 Tough Q&A</a>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- Hero Header -->
+  <div class="hero">
+    <div class="hero-tag">Enterprise Systems & AI Engineering</div>
+    <h1 class="hero-title">CloudPulse — Autonomous Enterprise Technical Support Platform</h1>
+    <p class="hero-desc">
+      A production-grade, multi-agent conversational support ecosystem engineered to automate and resolve the full spectrum of technical engineering support—from Developer Workstations and IDE proxy locks to Kubernetes crashloops, IAM permissions, and Cloud Infrastructure.
+    </p>
+
+    <!-- Key Metrics -->
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-val">~1.2s</div>
+        <div class="kpi-label">Groq LPU Turn Latency</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val">768-D</div>
+        <div class="kpi-label">pgvector Cosine Search</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val">&lt;0.01ms</div>
+        <div class="kpi-label">In-Memory RAM Cache</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val">MCP</div>
+        <div class="kpi-label">ServiceNow & Intune Ready</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val">Zero</div>
+        <div class="kpi-label">Pre-Persistence Leaks</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 1: THE 60-SECOND HOOK -->
+  <div class="section" id="pitch">
+    <div class="section-header">
+      <div class="section-title"><span class="num">1</span> The 60-Second Master Elevator Pitch</div>
+      <button class="copy-btn" onclick="copyPitch()">📋 Copy Pitch</button>
+    </div>
+
+    <div class="pitch-box">
+      <div class="pitch-box-title">
+        <span>Speak Confidently (Memorize & Say This When Asked "Tell me about this project")</span>
+      </div>
+      <div class="pitch-text" id="pitchText">
+        "I designed and built <strong>CloudPulse</strong>, an autonomous enterprise <strong>Technical Support Engineering Platform</strong>.<br><br>
+        Most companies build basic chatbots that only answer routine Tier-1 FAQs. But in a real enterprise, engineering productivity is lost across the <mark>full spectrum of technical support</mark>—from developer workstation proxy locks, IDE extension crashes, and SSL certificate mismatches, up to Kubernetes CrashLoopBackOffs, IAM role assumptions, and cloud quota limits.<br><br>
+        <strong>What I Built (Current Core):</strong><br>
+        I engineered a stateful <mark>Agentic RAG pipeline using LangGraph</mark> with dynamic intent gating. It retrieves verified runbooks from <mark>Neon PostgreSQL pgvector(768)</mark> using cosine distance (<code>&lt;=&gt;</code>), filters false positives using a <mark>Jina AI Cross-Encoder</mark>, and generates grounded step-by-step solutions via <mark>Groq LPUs in ~1.2 seconds</mark> with pre-persistence PII/secret scrubbing and full tracing on <mark>Pydantic Logfire</mark>.<br><br>
+        <strong>The Phase 2 MCP Roadmap:</strong><br>
+        We are adopting the open standard <mark>Model Context Protocol (MCP)</mark> to connect Emma directly to <mark>ServiceNow</mark> for autonomous ticket lifecycle tracing, and to <mark>Microsoft Intune</mark> so the agent can safely query diagnostic state directly on the user's laptop (like proxy variables or local daemon health) without requiring manual screen shares."
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 2: END-TO-END ARCHITECTURE & DATA FLOW -->
+  <div class="section" id="architecture">
+    <div class="section-header">
+      <div class="section-title"><span class="num">2</span> End-to-End System Architecture Diagram</div>
+    </div>
+
+    <div class="diagram-wrapper">
+      <svg viewBox="0 0 1020 370" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="gHeader" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#1e293b"/><stop offset="100%" stop-color="#0f172a"/>
+          </linearGradient>
+          <linearGradient id="gGateway" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#0284c7"/><stop offset="100%" stop-color="#0369a1"/>
+          </linearGradient>
+          <linearGradient id="gGraph" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#4338ca"/><stop offset="100%" stop-color="#312e81"/>
+          </linearGradient>
+          <linearGradient id="gMCP" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#7c3aed"/><stop offset="100%" stop-color="#5b21b6"/>
+          </linearGradient>
+        </defs>
+
+        <!-- User Layer -->
+        <rect x="360" y="10" width="300" height="38" rx="8" fill="url(#gHeader)" stroke="#475569" stroke-width="1"/>
+        <text x="510" y="34" fill="#ffffff" font-size="12" font-weight="700" text-anchor="middle">Software & Systems Engineers across Enterprise</text>
+
+        <path d="M 510 48 L 510 70" stroke="#64748b" stroke-width="2"/>
+
+        <!-- Portals -->
+        <rect x="70" y="72" width="410" height="52" rx="8" fill="#111827" stroke="#0284c7" stroke-width="1.5"/>
+        <text x="275" y="94" fill="#38bdf8" font-size="11.5" font-weight="700" text-anchor="middle">End-User Support Portal (Port 5173)</text>
+        <text x="275" y="111" fill="#94a3b8" font-size="9.5" text-anchor="middle">Conversational Emma • Real-Time SSE Stream • 1-Click Human Handoff</text>
+
+        <rect x="540" y="72" width="410" height="52" rx="8" fill="#111827" stroke="#a855f7" stroke-width="1.5"/>
+        <text x="745" y="94" fill="#c084fc" font-size="11.5" font-weight="700" text-anchor="middle">Admin &amp; SRE Operations Console (Port 5174)</text>
+        <text x="745" y="111" fill="#94a3b8" font-size="9.5" text-anchor="middle">Incident SLA Tracker &amp; AI RCA • Resolver Workbench • KB Hub • Hot-Swap</text>
+
+        <!-- Down to Gateway -->
+        <path d="M 275 124 L 275 146 L 510 146" stroke="#0284c7" stroke-width="1.5" fill="none"/>
+        <path d="M 745 124 L 745 146 L 510 146" stroke="#a855f7" stroke-width="1.5" fill="none"/>
+        <path d="M 510 146 L 510 158" stroke="#f8fafc" stroke-width="2"/>
+
+        <!-- API Gateway -->
+        <rect x="70" y="160" width="880" height="44" rx="8" fill="url(#gGateway)"/>
+        <text x="510" y="179" fill="#ffffff" font-size="12" font-weight="700" text-anchor="middle">FastAPI Gateway & Enterprise Security Ingress</text>
+        <text x="510" y="194" fill="#e0f2fe" font-size="10" text-anchor="middle">Sliding-Window Rate Limiter (60 req/m) • Pre-Persistence PII & Secret Redaction • In-Memory Cache (&lt;0.01ms)</text>
+
+        <!-- To Core & MCP -->
+        <path d="M 275 204 L 275 228" stroke="#64748b" stroke-width="2"/>
+        <path d="M 745 204 L 745 228" stroke="#64748b" stroke-width="2"/>
+
+        <!-- LangGraph Box -->
+        <rect x="70" y="230" width="410" height="120" rx="8" fill="#111827" stroke="#6366f1" stroke-width="1.5"/>
+        <text x="275" y="252" fill="#818cf8" font-size="12" font-weight="700" text-anchor="middle">Current Core: LangGraph StateGraph Engine</text>
+        <text x="275" y="271" fill="#e2e8f0" font-size="10" text-anchor="middle">1. Planner ➔ 2. Retriever ➔ 3. Reranker ➔ 4. Responder</text>
+        <text x="275" y="289" fill="#94a3b8" font-size="9.5" text-anchor="middle">Neon PostgreSQL pgvector(768) + Jina Cross-Encoder</text>
+        <text x="275" y="307" fill="#34d399" font-size="9.5" font-weight="600" text-anchor="middle">Groq LPU (~1.2s Turn) • MemorySaver Checkpointing</text>
+        <text x="275" y="325" fill="#38bdf8" font-size="9.5" text-anchor="middle">Live Cloud Tracing: Pydantic Logfire & LangSmith</text>
+
+        <!-- Phase 2 MCP Box -->
+        <rect x="540" y="230" width="410" height="120" rx="8" fill="#111827" stroke="#a855f7" stroke-width="1.5"/>
+        <text x="745" y="252" fill="#c084fc" font-size="12" font-weight="700" text-anchor="middle">Phase 2 Evolution: Model Context Protocol (MCP)</text>
+        
+        <rect x="555" y="264" width="380" height="34" rx="6" fill="rgba(124, 58, 237, 0.15)" stroke="#7c3aed" stroke-width="1"/>
+        <text x="745" y="278" fill="#e9d5ff" font-size="10" font-weight="700" text-anchor="middle">1. ServiceNow MCP Server</text>
+        <text x="745" y="291" fill="#cbd5e1" font-size="8.5" text-anchor="middle">Autonomous Ticket Creation, Bi-directional State Sync & SLA Timers</text>
+
+        <rect x="555" y="304" width="380" height="34" rx="6" fill="rgba(124, 58, 237, 0.15)" stroke="#7c3aed" stroke-width="1"/>
+        <text x="745" y="318" fill="#e9d5ff" font-size="10" font-weight="700" text-anchor="middle">2. Microsoft Intune & Device Telemetry MCP Agent</text>
+        <text x="745" y="331" fill="#cbd5e1" font-size="8.5" text-anchor="middle">Direct Querying of Local Proxies, Certs, Socket Locks & Daemons</text>
+      </svg>
+    </div>
+  </div>
+
+  <!-- SECTION 3: THE 4-NODE AGENTIC RAG MACHINE -->
+  <div class="section" id="rag">
+    <div class="section-header">
+      <div class="section-title"><span class="num">3</span> The 4-Node LangGraph Agentic RAG Engine</div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title" style="color: #38bdf8;">Node 1: Planner (Intent Classification)</div>
+        <div class="card-body">
+          Inspects the user prompt before hitting vector databases:
+          <ul>
+            <li><strong>Conversational:</strong> (<em>"hello"</em>, <em>"who are you"</em>) ➔ Bypasses retrieval directly to responder.</li>
+            <li><strong>Ambiguous:</strong> (<em>"it's not working"</em>) ➔ Asks <strong>exactly one focused question</strong> to identify tool & error code.</li>
+            <li><strong>Technical SOP:</strong> (<em>"Kubernetes CrashLoopBackOff"</em>) ➔ Triggers hybrid retrieval.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title" style="color: #34d399;">Node 2: Retriever (Hybrid Search)</div>
+        <div class="card-body">
+          Combines dense and lexical search:
+          <ul>
+            <li><strong>Dense Embeddings:</strong> Google Gemini 768-dim embeddings stored in Neon PostgreSQL <code>pgvector</code> using cosine distance (<code>&lt;=&gt;</code>).</li>
+            <li><strong>Lexical Search:</strong> BM25 keyword matching to preserve exact error codes (e.g. <code>429</code>, <code>exit code 137</code>).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title" style="color: #fbbf24;">Node 3: Reranker (Jina Cross-Encoder)</div>
+        <div class="card-body">
+          Eliminates false-positive vector matches:
+          <ul>
+            <li>Standard bi-encoders score query and document separately.</li>
+            <li><strong>Cross-Encoder:</strong> Inspects query and candidate text jointly, scoring semantic relevance and discarding noise, selecting top 3 authoritative runbooks.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title" style="color: #c084fc;">Node 4: Responder (Emma Persona)</div>
+        <div class="card-body">
+          Synthesizes step-by-step grounded guidance:
+          <ul>
+            <li>Powered by <strong>Groq LPU (openai/gpt-oss-20b)</strong> in ~1.2s.</li>
+            <li>Cites verified SRE SOP IDs (e.g., <code>SOP-K8S-CRASHLOOP-001</code>).</li>
+            <li>Checkpointed state via <strong>LangGraph MemorySaver</strong> across turns.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 4: THE PHASE 2 MCP ROADMAP -->
+  <div class="section" id="mcp">
+    <div class="section-header">
+      <div class="section-title"><span class="num">4</span> Phase 2 Evolution: Model Context Protocol (MCP)</div>
+    </div>
+
+    <div class="banner-mcp">
+      <h4>Why Model Context Protocol (MCP)?</h4>
+      <p>
+        Traditional chatbots use brittle, hardcoded REST wrappers. By adopting Anthropic's open standard <strong>Model Context Protocol (MCP)</strong>, CloudPulse decouples reasoning from tool execution, allowing Emma to safely inspect endpoint devices and manage enterprise ticketing through standard protocol boundaries.
+      </p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title" style="color: #a78bfa;">🎫 ServiceNow Integration via MCP</div>
+        <div class="card-body">
+          <ul>
+            <li><strong>Autonomous Ticket Creation:</strong> When an issue is unresolvable or classified as Sev-1/Sev-2, Emma calls the ServiceNow MCP tool.</li>
+            <li><strong>Bi-directional State Sync:</strong> Reads ticket updates, syncs resolution status, and records SLA clocks automatically.</li>
+            <li><strong>Audit-Proof Handoff:</strong> Attaches the conversation transcript with pre-redacted logs into the ticket notes.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title" style="color: #a78bfa;">💻 Microsoft Intune Device Execution via MCP</div>
+        <div class="card-body">
+          <ul>
+            <li><strong>Zero-Screen-Share Diagnostics:</strong> Rather than forcing engineers to share screens, the agent queries the managed workstation directly.</li>
+            <li><strong>Whitelisted Diagnostic Probes:</strong> Checks corporate proxy environment variables, verifies local SSL cert bundles, and checks port locks.</li>
+            <li><strong>Consent-Gated Execution:</strong> Every local query requires explicit user confirmation in the chat interface before the probe fires.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 5: TOUGH INTERVIEW Q&A -->
+  <div class="section" id="qa">
+    <div class="section-header">
+      <div class="section-title"><span class="num">5</span> Top Interview Questions & Exact Answers</div>
+    </div>
+
+    <!-- QA 1 -->
+    <div class="qa-card">
+      <div class="qa-header" onclick="toggleQA(this)">
+        <div><span class="tag tag-arch">Architecture</span> Why did you separate the frontend into Port 5173 and Port 5174?</div>
+        <span>▼</span>
+      </div>
+      <div class="qa-body">
+        <strong>Your Answer:</strong><br>
+        "Separation of concerns and enterprise privilege boundaries. Port 5173 is built for standard engineers—it is clean, friendly, and completely hides technical debug tokens, latency metrics, and server configs. Port 5174 is a dedicated SRE command center featuring ticket triage queues, knowledge SOP editors, Pydantic Logfire trace spans, and runtime LLM provider hot-swapping. Separating them physically and gating Port 5174 behind Azure AD RBAC prevents accidental data leakage to standard employees."
+      </div>
+    </div>
+
+    <!-- QA 2 -->
+    <div class="qa-card">
+      <div class="qa-header" onclick="toggleQA(this)">
+        <div><span class="tag tag-rag">Database</span> Why Neon PostgreSQL with pgvector over Pinecone or ChromaDB?</div>
+        <span>▼</span>
+      </div>
+      <div class="qa-body">
+        <strong>Your Answer:</strong><br>
+        "In an enterprise support tool, you manage both relational data (cases, users, event audit logs) and 768-dimensional semantic embeddings. Using standalone vector DBs like Pinecone creates dual billing, data synchronization lag, and two network boundaries. With Neon Serverless PostgreSQL and <code>pgvector</code>, a single ACID-compliant database joins transactional tickets with cosine similarity (<code>&lt;=&gt;</code>) in under 5ms using HNSW indexing."
+      </div>
+    </div>
+
+    <!-- QA 3 -->
+    <div class="qa-card">
+      <div class="qa-header" onclick="toggleQA(this)">
+        <div><span class="tag tag-sec">Security</span> How do you prevent sensitive credentials from leaking to the LLM or logs?</div>
+        <span>▼</span>
+      </div>
+      <div class="qa-body">
+        <strong>Your Answer:</strong><br>
+        "Developers frequently paste real tokens and configs into support chats. We implemented a pre-persistence guardrail layer (<code>SecurityGuardrailAgent</code>). Before any message is saved to PostgreSQL or passed to the LLM, regex filters redact OpenAI keys (<code>sk-...</code>), Bearer tokens, and corporate emails into safe placeholders like <code>[REDACTED_OPENAI_KEY]</code>. We also scan for prompt injection attempts (<em>'ignore previous instructions'</em>) and flag them as Sev-1 security events."
+      </div>
+    </div>
+
+    <!-- QA 4 -->
+    <div class="qa-card">
+      <div class="qa-header" onclick="toggleQA(this)">
+        <div><span class="tag tag-mcp">Roadmap</span> Why Model Context Protocol (MCP) for ServiceNow & Intune?</div>
+        <span>▼</span>
+      </div>
+      <div class="qa-body">
+        <strong>Your Answer:</strong><br>
+        "Traditional tool integration creates fragile, hardcoded REST wrappers. By adopting Anthropic's open standard <strong>Model Context Protocol (MCP)</strong>, our agents connect to <strong>ServiceNow</strong> for ticketing and <strong>Microsoft Intune</strong> for device telemetry through standardized client-server protocol boundaries with built-in RBAC and auditability, avoiding brittle custom glue code."
+      </div>
+    </div>
+
+    <!-- QA 5 -->
+    <div class="qa-card">
+      <div class="qa-header" onclick="toggleQA(this)">
+        <div><span class="tag tag-arch">Performance</span> Why did you build an in-memory cache instead of Redis?</div>
+        <span>▼</span>
+      </div>
+      <div class="qa-body">
+        <strong>Your Answer:</strong><br>
+        "For our single-instance deployment, an external Redis daemon introduced network round-trip overhead (1–3ms) and operational failure modes. By building an in-memory Python RAM cache with automated TTL expiration, session lookups and FAQ hits run in <strong>sub-millisecond microsecond time (&lt;0.01ms)</strong> with zero external dependencies. If we scale horizontally across a Kubernetes cluster in the future, we can plug in Redis without changing our application interfaces."
+      </div>
+    </div>
+
+    <!-- QA 6 -->
+    <div class="qa-card">
+      <div class="qa-header" onclick="toggleQA(this)">
+        <div><span class="tag tag-arch">SRE Ops</span> How does the Incident &amp; SLA Tracker + AI RCA Postmortem engine work?</div>
+        <span>▼</span>
+      </div>
+      <div class="qa-body">
+        <strong>Your Answer:</strong><br>
+        "Every case and manually logged production outage (<code>POST /api/incidents/create</code>) is enriched by <code>IncidentTrackerService</code> with severity-tiered SLA countdowns (Sev 1: 60m, Sev 2: 4h, Sev 3: 24h, Sev 4: 72h), deterministic ServiceNow correlation IDs (<code>INC00...</code>), and a 5-stage lifecycle stepper (<code>REPORTED ➔ INVESTIGATING ➔ MITIGATING ➔ RESOLVED ➔ POSTMORTEM_READY</code>). Once mitigated, SREs click <strong>AI Postmortem</strong> (<code>POST /api/incidents/{case_id}/rca</code>) to synthesize a blameless 5-Whys RCA document from immutable PostgreSQL event logs using Groq LPU."
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  function toggleQA(header) {
+    const body = header.nextElementSibling;
+    const arrow = header.querySelector('span:last-child');
+    if (body.style.display === 'none' || !body.style.display) {
+      body.style.display = 'block';
+      arrow.textContent = '▲';
+    } else {
+      body.style.display = 'none';
+      arrow.textContent = '▼';
+    }
+  }
+
+  function copyPitch() {
+    const text = document.getElementById('pitchText').innerText;
+    navigator.clipboard.writeText(text).then(() => {
+      alert('Elevator Pitch copied to clipboard! Practice saying it out loud.');
+    });
+  }
+</script>
+</body>
+</html>
