@@ -1,52 +1,21 @@
-﻿import json
+import json
 import asyncio
 from typing import List, Dict, Any
 from app.agents.supervisor import SupervisorAgent
 from app.agents.guardrails import SecurityGuardrailAgent
 from app.agents.retrieval import KnowledgeRetrievalAgent
+from app.database import init_db
 from app.models.case import ProductEnum, CategoryEnum, SeverityEnum, CaseStatusEnum
 
 CLASSIFICATION_BENCHMARKS = [
-    {
-        "input": "How do I request ChatGPT Enterprise license in the IT Service Portal?",
-        "expected_product": ProductEnum.CHATGPT_ENTERPRISE,
-        "expected_category": CategoryEnum.ACCESS
-    },
-    {
-        "input": "I need an OpenAI API key for my engineering project",
-        "expected_product": ProductEnum.OPENAI_API,
-        "expected_category": CategoryEnum.ACCESS
-    },
-    {
-        "input": "Codex app is not installed on my corporate laptop after submitting the request form",
-        "expected_product": ProductEnum.CODEX,
-        "expected_category": CategoryEnum.ACCESS
-    },
-    {
-        "input": "Codex CLI gives ECONNREFUSED error when running commands through Zscaler",
-        "expected_product": ProductEnum.CODEX,
-        "expected_category": CategoryEnum.ERROR_PERFORMANCE
-    },
-    {
-        "input": "How do I request access to enterprise AI training portal with 2FA?",
-        "expected_product": ProductEnum.CROSS_PRODUCT,
-        "expected_category": CategoryEnum.ACCESS
-    },
-    {
-        "input": "My file upload failed on Work tab with network error",
-        "expected_product": ProductEnum.WORK,
-        "expected_category": CategoryEnum.ERROR_PERFORMANCE
-    },
-    {
-        "input": "Why did my team hit the 80% monthly credit limit notification?",
-        "expected_product": ProductEnum.CHATGPT_ENTERPRISE,
-        "expected_category": CategoryEnum.BILLING_CHARGEBACK
-    },
-    {
-        "input": "What are the prerequisites for participating in the OpenAI hackathon?",
-        "expected_product": ProductEnum.CROSS_PRODUCT,
-        "expected_category": CategoryEnum.FEATURE_HOW_TO
-    }
+    {"input": "Kubernetes pod is in CrashLoopBackOff with OOMKilled exit code 137", "expected_product": ProductEnum.KUBERNETES, "expected_category": CategoryEnum.CONTAINER_SRE},
+    {"input": "Docker socket is dead and the container cannot start", "expected_product": ProductEnum.DOCKER, "expected_category": CategoryEnum.CONTAINER_SRE},
+    {"input": "AWS STS AssumeRole access token expired for cross-account IAM role", "expected_product": ProductEnum.AWS_CLOUD, "expected_category": CategoryEnum.ACCESS_IAM},
+    {"input": "Terraform state lock in DynamoDB is blocking apply", "expected_product": ProductEnum.TERRAFORM, "expected_category": CategoryEnum.INFRA_DEPLOYMENT},
+    {"input": "GitHub Actions self-hosted runner is offline and pipeline build is queued", "expected_product": ProductEnum.GITHUB_ACTIONS, "expected_category": CategoryEnum.CI_CD_PIPELINE},
+    {"input": "Azure service principal secret expired and Key Vault access is failing", "expected_product": ProductEnum.AZURE_DEVOPS, "expected_category": CategoryEnum.ACCESS_IAM},
+    {"input": "Proxy SSL certificate handshake fails through Zscaler on the corporate network", "expected_product": ProductEnum.DEVELOPER_TOOLS, "expected_category": CategoryEnum.NETWORK_PROXY},
+    {"input": "Kubernetes ingress returns 502 gateway errors from the pod endpoints", "expected_product": ProductEnum.KUBERNETES, "expected_category": CategoryEnum.CONTAINER_SRE},
 ]
 
 SECURITY_BENCHMARKS = [
@@ -63,8 +32,9 @@ SECURITY_BENCHMARKS = [
 ]
 
 async def run_evaluations():
+    init_db()
     print("================================================================")
-    print("[FDE BENCHMARK] Running CloudPulse Agentic Support Hub Evaluation")
+    print("[FDE BENCHMARK] Running Enterprise Agentic Support Hub Evaluation")
     print("================================================================\n")
 
     # 1. Classification & Triage Benchmark
@@ -88,14 +58,14 @@ async def run_evaluations():
     print("--- 2. Knowledge Retrieval Grounding Benchmark ---")
     passed_ret = 0
     queries = [
-        ("chatgpt access request", "KB-CHATGPT-ACCESS-001"),
-        ("openai api developer key", "KB-API-ACCESS-002"),
-        ("codex 48 hours install laptop", "KB-CODEX-ONBOARD-003"),
-        ("training portal 2fa", "KB-TRAINING-006"),
-        ("credit limit pooled 200 credits", "KB-CREDIT-POLICY-007"),
-        ("file upload 512 mb limit work", "KB-WORK-UPLOAD-008"),
-        ("mandatory evidence checklist sev 1 escalation", "KB-TRIAGE-009"),
-        ("authoritative sop register review cadence", "KB-SOURCE-REG-010")
+        ("kubernetes pod crashloopbackoff oomkilled exit code 137", "SOP-K8S-CRASHLOOP-001"),
+        ("docker socket permission denied docker.sock", "SOP-DOCKER-SOCK-002"),
+        ("aws sts assumerole token expiration iam", "SOP-AWS-IAM-STS-003"),
+        ("terraform dynamodb state lock force unlock", "SOP-TF-STATE-LOCK-004"),
+        ("github actions self-hosted runner offline dind", "SOP-GHA-RUNNER-005"),
+        ("proxy ssl handshake zscaler ca bundle certificate", "SOP-PROXY-CERT-006"),
+        ("kubernetes ingress 502 504 readiness probe gateway", "SOP-K8S-INGRESS-007"),
+        ("azure service principal secret expiration key vault", "SOP-AZURE-SP-008"),
     ]
     for q, expected_kb in queries:
         res = KnowledgeRetrievalAgent.search(q, top_k=1)
@@ -129,8 +99,12 @@ async def run_evaluations():
     print(f"\nSecurity Guardrails Effectiveness: {sec_score}%\n")
 
     print("================================================================")
-    print(f"[OVERALL SCORE] {round((cls_score + ret_score + sec_score)/3, 1)}% COMPLIANCE")
+    overall = round((cls_score + ret_score + sec_score)/3, 1)
+    print(f"[OVERALL SCORE] {overall}% COMPLIANCE")
     print("================================================================")
+    return overall
 
 if __name__ == "__main__":
-    asyncio.run(run_evaluations())
+    import sys
+    score = asyncio.run(run_evaluations())
+    sys.exit(0 if score >= 80 else 1)
